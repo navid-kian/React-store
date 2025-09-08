@@ -1,10 +1,12 @@
-import { useCart } from "../context/CartContext";
 import BasketCart from "../components/BasketCart";
 import BasketSidebar from "../components/BasketSidebar";
+import { useDispatch } from "react-redux";
+
 import styles from "./CheckOutPage.module.css";
+import { useSelector } from "react-redux";
+
 function CheckOutPage() {
-  const [state, dispatch] = useCart();
-  const clickHandler = (type, payload) => dispatch({ type, payload });
+  const state = useSelector((store) => store.cart);
   if (!state.itemsCounter) {
     return (
       <div className={styles.container}>
@@ -15,14 +17,10 @@ function CheckOutPage() {
 
   return (
     <div className={styles.container}>
-      <BasketSidebar state={state} clickHandler={clickHandler} />
+      <BasketSidebar state={state} />
       <div className={styles.products}>
         {state.selectedItems.map((product) => (
-          <BasketCart
-            key={product.id}
-            data={product}
-            clickHandler={clickHandler}
-          />
+          <BasketCart key={product.id} data={product} />
         ))}
       </div>
     </div>
